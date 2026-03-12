@@ -1,0 +1,44 @@
+@prefix : <http://devland.example/catalog#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://devland.example/catalog> a owl:Ontology ;
+    rdfs:label "Catalog Item Ontology" .
+
+:CatalogItem a owl:Class ;
+    rdfs:label "Catalog Item" ;
+    rdfs:comment "A product as it appears in the marketing catalog." .
+
+:itemCode a owl:DatatypeProperty ;
+    rdfs:domain :CatalogItem ;
+    rdfs:range xsd:string ;
+    rdfs:label "Item code" .
+
+:displayName a owl:DatatypeProperty ;
+    rdfs:domain :CatalogItem ;
+    rdfs:range xsd:string ;
+    rdfs:label "Display name" .
+
+:listPrice a owl:DatatypeProperty ;
+    rdfs:domain :CatalogItem ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "List price" ;
+    rdfs:comment "Net price for catalog display." .
+
+:availability a owl:DatatypeProperty ;
+    rdfs:domain :CatalogItem ;
+    rdfs:range xsd:string ;
+    rdfs:label "Availability" ;
+    rdfs:comment "IN_STOCK or OUT_OF_STOCK derived from stock data." .
+
+:segment a owl:DatatypeProperty ;
+    rdfs:domain :CatalogItem ;
+    rdfs:range xsd:string ;
+    rdfs:label "Segment" .
+
+:promotionScore a owl:DatatypeProperty ;
+    rdfs:domain :CatalogItem ;
+    rdfs:range xsd:integer ;
+    rdfs:label "Promotion Score" ;
+    rdfs:comment "Score 0–100 indicating promotional priority. Calculation TBD." .

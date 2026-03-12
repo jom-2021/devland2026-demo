@@ -1,0 +1,51 @@
+version: "1.0"
+source: ShopProduct
+target: CatalogItem
+generated_by: llm
+validated_by: product-team
+validated_at: "2026-03-01"
+mappings:
+  - source: SKU
+    source_property: sku
+    target: Item code
+    target_property: itemCode
+    transform: direct
+    confidence: high
+
+  - source: Product name
+    source_property: name
+    target: Display name
+    target_property: displayName
+    transform: direct
+    confidence: high
+
+  - source: Price
+    source_property: price
+    target: List price
+    target_property: listPrice
+    transform: "value * 0.84"
+    confidence: high
+    note: "VAT 19% confirmed by product-team"
+
+  - source: Stock quantity
+    source_property: stockQty
+    target: Availability
+    target_property: availability
+    transform: "IN_STOCK if value > 0 else OUT_OF_STOCK"
+    confidence: high
+
+  - source: Category
+    source_property: category
+    target: Segment
+    target_property: segment
+    transform: direct
+    confidence: high
+    note: "Category vocabulary aligned with segment vocabulary"
+
+  - source: [Price, Category]
+    source_property: [price, category]
+    target: Promotion Score
+    target_property: promotionScore
+    transform: "round((price / category_avg_price) * 50 + category_rank * 10)"
+    confidence: high
+    note: "Defined by product-team, 2026-03-01"

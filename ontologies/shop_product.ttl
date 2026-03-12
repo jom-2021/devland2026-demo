@@ -1,0 +1,38 @@
+@prefix : <http://devland.example/shop#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://devland.example/shop> a owl:Ontology ;
+    rdfs:label "Shop Product Ontology" .
+
+:ShopProduct a owl:Class ;
+    rdfs:label "Shop Product" ;
+    rdfs:comment "A product as sold in the online shop." .
+
+:sku a owl:DatatypeProperty ;
+    rdfs:domain :ShopProduct ;
+    rdfs:range xsd:string ;
+    rdfs:label "SKU" ;
+    rdfs:comment "Unique article number." .
+
+:name a owl:DatatypeProperty ;
+    rdfs:domain :ShopProduct ;
+    rdfs:range xsd:string ;
+    rdfs:label "Product name" .
+
+:price a owl:DatatypeProperty ;
+    rdfs:domain :ShopProduct ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "Price" ;
+    rdfs:comment "Gross price in EUR." .
+
+:stockQty a owl:DatatypeProperty ;
+    rdfs:domain :ShopProduct ;
+    rdfs:range xsd:integer ;
+    rdfs:label "Stock quantity" .
+
+:category a owl:DatatypeProperty ;
+    rdfs:domain :ShopProduct ;
+    rdfs:range xsd:string ;
+    rdfs:label "Category" .

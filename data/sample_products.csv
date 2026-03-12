@@ -1,0 +1,6 @@
+sku,name,price,stockQty,category
+SKU-001,Wireless Headphones,89.99,42,Electronics
+SKU-002,Running Shoes,129.00,0,Sports
+SKU-003,Coffee Maker,49.95,15,Kitchen
+SKU-004,Yoga Mat,24.90,87,Sports
+SKU-005,Laptop Stand,34.50,0,Electronics
